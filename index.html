@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="shortcut icon" href="./icons/web.svg" type="image/x-icon">
+    <script type="module" src="./script.js"></script>
+    <title>Weblist</title>
+</head>
+<body>
+    <header class="noise-black">
+        <div class="header-left">
+            <h1>Weblist</h1>
+            <img src="./icons/web.svg" width="50px" alt="">
+        </div>
+
+        <div class="header-right">
+            <!-- <img class="sound-toggle" src="./icons/sound.svg" width="50px" alt=""> -->
+            <!-- <img class="music-toggle" src="./icons/music.svg" width="39px" alt=""> -->
+        </div>
+    </header>
+
+    <div class="grid-websites">
+    </div>
+
+    <svg>
+        <filter id="noise-filter">
+            <feTurbulence
+                type="turbulence"
+                baseFrequency="0.65"
+                
+            />
+        </filter>
+
+        <rect 
+            id="test" 
+            width="600" 
+            height="700" 
+            fill=transparent 
+            filter="url(#grainy)">
+        </rect>
+
+    </svg>
+</body>
+</html>

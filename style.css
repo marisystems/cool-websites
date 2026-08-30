@@ -1,0 +1,191 @@
+:root {
+    --primary-color: #eee;
+    --secondary-color: #eee;
+    --font-size: 18px;
+    --font-header: ComputerSpeak;
+    --font-body: ConsolaMono;
+}
+
+@font-face {
+    font-family: ComputerSpeak;
+    src: url(./fonts/Computer\ Speak\ v0.3.ttf);
+}
+
+@font-face {
+    font-family: ConsolaMono;
+    src: url(./fonts/ConsolaMono.ttf);
+}
+
+@media (max-width: 600px) {
+    .card {
+        font-size: 0.5rem;
+        max-width: 95vw;
+        overflow: hidden;
+        flex-direction: column;
+        gap: 0px;
+    }
+
+    .card p {
+        font-size: 1.1rem;
+    }
+
+    .sound-toggle,
+    .music-toggle {
+        opacity: 0;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body {
+    background: #0f0f10;
+    color: #efe8e8;
+    margin: 5px;
+    font-size: var(--font-size);
+    font-family: var(--font-body);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.grid-websites {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    
+}
+
+.card {
+    width: calc(100% - 20px);
+    font-size: 1.3rem;
+    height: 40px;
+    color: #191818;
+    outline: 2px solid black;
+    padding: 10px;
+    transition: 
+    color .5s,
+    padding .5s,
+    width .5s;
+
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    
+}
+
+.card:hover {
+    width: calc(100% - 20px - 35px);
+    /* background: #f1eeee; */
+    background: 
+    linear-gradient(to right, rgb(255, 255, 255), transparent),
+    url(./noise.svg);
+    color: black;
+    padding-left: 25px;
+
+}
+
+.website-desc {
+    font-size: 0.9rem;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    transition: all 0.5s;
+    
+}
+
+.card:hover .website-desc {
+    opacity: 1;
+    transition: all 2s;
+}
+
+
+.website-img {
+    width: 100%;
+    background: #000;
+    flex: 0 1 120px;
+}
+
+.web-icon {
+    width: 50px;
+}
+
+header {
+    display: flex;
+    width: 100vw;
+    justify-content: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    gap: 20px;
+    
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: absolute;
+    right: 60px;
+    top: 55px;
+
+}
+
+.noise {
+    background:
+    linear-gradient(
+    90deg,
+    hsl(0deg 0% 100%) 0%,
+    hsl(288deg 3% 96%) 5%,
+    hsl(288deg 3% 92%) 12%,
+    hsl(288deg 3% 88%) 21%,
+    hsl(288deg 3% 84%) 32%,
+    hsl(288deg 3% 80%) 45%,
+    hsl(288deg 3% 76%) 59%,
+    hsl(288deg 3% 72%) 72%,
+    hsl(288deg 2% 68%) 83%,
+    hsl(288deg 2% 64%) 93%,
+    hsl(288deg 2% 60%) 100%
+    ), url(./noise.svg);
+}
+
+.noise-black {
+    background: 
+    linear-gradient(0deg , rgb(28, 28, 28), rgb(18, 18, 18)),
+    url(./noise.svg);
+}
+
+
+.sound-toggle,
+.music-toggle {
+    transition: all .15s;
+}
+
+.sound-toggle:hover,
+.music-toggle:hover {
+    cursor: pointer;
+    transform: scale(1.1) rotate(5deg);
+}
